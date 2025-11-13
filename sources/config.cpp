@@ -72,6 +72,7 @@ std::vector<FrequencyRange> readIgnoredRanges(const nlohmann::json& json) {
 Config::Config(const nlohmann::json& json)
     : m_json(json),
       m_devices(SdrDeviceReader::readDevices(json)),
+      m_id(readKey<std::string>(json, {"id"})),
       m_isColorLogEnabled(readKey<bool>(json, {"output", "color_log_enabled"})),
       m_consoleLogLevel(parseLogLevel(readKey<std::string>(json, {"output", "console_log_level"}))),
       m_fileLogLevel(parseLogLevel(readKey<std::string>(json, {"output", "file_log_level"}))),
@@ -126,6 +127,8 @@ nlohmann::json Config::json() const { return m_json; }
 std::string Config::mqtt() const { return fmt::format("{}@{}", m_mqttUsername, m_mqttUrl); };
 
 std::vector<Device> Config::devices() const { return m_devices; }
+
+std::string Config::mId() const { return m_id; }
 
 bool Config::isColorLogEnabled() const { return m_isColorLogEnabled; }
 spdlog::level::level_enum Config::consoleLogLevel() const { return m_consoleLogLevel; }

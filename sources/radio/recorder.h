@@ -43,5 +43,6 @@ class Recorder {
   std::shared_ptr<Buffer<SimpleComplex>> m_buffer;
   Connector m_connector;
   std::chrono::milliseconds m_firstDataTime;
+  std::chrono::nanoseconds m_firstDataTimeNs;
   std::chrono::milliseconds m_lastDataTime;
 };

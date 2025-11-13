@@ -12,6 +12,8 @@
 #include <numeric>
 
 std::chrono::milliseconds getTime() { return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()); }
+std::chrono::nanoseconds getTimeNs() { return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::high_resolution_clock::now().time_since_epoch()); }
+
 
 std::string removeZerosFromBegging(const std::string& string) {
   uint32_t i = 0;

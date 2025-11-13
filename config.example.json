@@ -1,16 +1,37 @@
 {
-    "devices": [],
+    "devices": [
+        {
+            "enabled": true,
+            "gains": [
+                {
+                    "name": "TUNER",
+                    "value": 49.6
+                }
+            ],
+            "ranges": [
+                {
+                    "start": 143400000,
+                    "stop": 144300000
+                }
+            ],
+            "sample_rate": 1024000,
+            "serial": "00000001",
+            "start_recording_level": 4,
+            "stop_recording_level": 1
+        }
+    ],
+    "id": "1",
     "ignored_frequencies": [],
     "output": {
         "color_log_enabled": true,
         "console_log_level": "info",
-        "file_log_level": "debug"
+        "file_log_level": "info"
     },
     "recording": {
         "max_noise_time_ms": 2000,
         "min_sample_rate": 32000,
-        "min_time_ms": 2000,
-        "step": 2500
+        "min_time_ms": 20,
+        "step": 250
     },
     "version": 1,
     "workers": 0

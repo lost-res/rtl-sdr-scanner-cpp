@@ -10,7 +10,7 @@
 // INTERNAL SETTINGS
 constexpr auto DEBUG_SAVE_FULL_RAW_IQ = false;                            // save orgignal sdr data as raw iq
 constexpr auto DEBUG_SAVE_FULL_POWER = false;                             // save orgignal sdr data as raw iq
-constexpr auto DEBUG_SAVE_RECORDING_RAW_IQ = false;                       // save recordings as raw iq
+constexpr auto DEBUG_SAVE_RECORDING_RAW_IQ = true;                       // save recordings as raw iq
 constexpr auto INITIAL_DELAY = std::chrono::milliseconds(1000);           // delay after first start sdr device to start processing
 constexpr auto LOG_FILE_NAME = "sdr_scanner.log";                         // log filename
 constexpr auto LOG_FILE_SIZE = 10 * 1024 * 1024;                          // single log file max size
@@ -46,6 +46,8 @@ class Config {
 
   std::vector<Device> devices() const;
 
+  std::string mId() const;
+
   bool isColorLogEnabled() const;
   spdlog::level::level_enum consoleLogLevel() const;
   spdlog::level::level_enum fileLogLevel() const;
@@ -67,6 +69,8 @@ class Config {
   const nlohmann::json m_json;
 
   const std::vector<Device> m_devices;
+
+  const std::string m_id;
 
   const bool m_isColorLogEnabled;
   const spdlog::level::level_enum m_consoleLogLevel;

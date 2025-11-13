@@ -48,6 +48,8 @@ void Scanner::worker() {
         m_device.setFrequencyRange(range);
 
         const auto startScanningTime = getTime();
+        const auto startScanningTimeNs = getTimeNs();
+
         bool isRecording = true;
         while ((getTime() <= startScanningTime + RANGE_SCANNING_TIME || isRecording) && m_isRunning) {
           const auto notification = m_notification.wait();

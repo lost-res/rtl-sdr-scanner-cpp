@@ -35,6 +35,7 @@ class Signal {
   std::function<Frequency(const Index index)> m_indexToFrequency;
   std::function<Frequency(const Index index)> m_indexToShift;
   std::chrono::milliseconds m_firstDataTime;
+  std::chrono::nanoseconds m_firstDataTimeNs;
   std::chrono::milliseconds m_lastDataTime;
   float m_power;
   std::vector<Index> m_indexes;

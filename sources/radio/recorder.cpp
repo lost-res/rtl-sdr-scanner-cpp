@@ -58,6 +58,8 @@ bool Recorder::isRecording() { return !m_blocker->isBlocking(); }
 void Recorder::startRecording(Frequency frequency, Frequency shift) {
   if (!isRecording()) {
     m_firstDataTime = getTime();
+    m_firstDataTimeNs = getTimeNs();
+
     m_lastDataTime = m_firstDataTime;
     m_frequency = frequency;
     m_shift = shift;
@@ -92,7 +94,7 @@ void Recorder::flush() {
     m_rawFileSinkBlock->flush();
   }
   m_buffer->popSingleSample([this](const SimpleComplex* data, const int size, const std::chrono::milliseconds& time) {
-    m_dataController.pushTransmission(time, m_frequency + m_shift, m_config.recordingBandwidth(), data, size);
+    m_dataController.pushTransmission(time, m_frequency + m_shift, m_config.recordingBandwidth(), data, size, m_firstDataTimeNs);
   });
 }
 

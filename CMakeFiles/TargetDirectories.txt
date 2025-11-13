@@ -1,0 +1,9 @@
+/home/hp/Documents/1E/SDR_Department/rtl-sdr-scanner-cpp-master/CMakeFiles/auto_sdr_libs.dir
+/home/hp/Documents/1E/SDR_Department/rtl-sdr-scanner-cpp-master/CMakeFiles/auto_sdr.dir
+/home/hp/Documents/1E/SDR_Department/rtl-sdr-scanner-cpp-master/CMakeFiles/auto_sdr_test.dir
+/home/hp/Documents/1E/SDR_Department/rtl-sdr-scanner-cpp-master/CMakeFiles/edit_cache.dir
+/home/hp/Documents/1E/SDR_Department/rtl-sdr-scanner-cpp-master/CMakeFiles/rebuild_cache.dir
+/home/hp/Documents/1E/SDR_Department/rtl-sdr-scanner-cpp-master/CMakeFiles/list_install_components.dir
+/home/hp/Documents/1E/SDR_Department/rtl-sdr-scanner-cpp-master/CMakeFiles/install.dir
+/home/hp/Documents/1E/SDR_Department/rtl-sdr-scanner-cpp-master/CMakeFiles/install/local.dir
+/home/hp/Documents/1E/SDR_Department/rtl-sdr-scanner-cpp-master/CMakeFiles/install/strip.dir

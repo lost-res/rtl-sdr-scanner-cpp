@@ -33,10 +33,11 @@ int main(int argc, char** argv) {
       return 1;
     }
 
-    const auto id = generateRandomHash();
+    std::string id = generateRandomHash();
     while (isRunning) {
       bool reload = false;
       const Config config = Config::loadFromFile(configFile);
+      id = config.mId();
       Logger::configure(config.consoleLogLevel(), config.fileLogLevel(), LOG_FILE_NAME, LOG_FILE_SIZE, LOG_FILES_COUNT, config.isColorLogEnabled());
       Logger::info(LABEL, "config: {}", colored(GREEN, "{}", config.json().dump()));
       Logger::info(LABEL, "mqtt: {}", colored(GREEN, "{}", config.mqtt()));

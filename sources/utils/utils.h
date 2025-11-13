@@ -8,6 +8,8 @@
 #include <string>
 
 std::chrono::milliseconds getTime();
+std::chrono::nanoseconds getTimeNs();
+
 
 std::string removeZerosFromBegging(const std::string& string);
 

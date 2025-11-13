@@ -14,7 +14,7 @@ class DataController {
   DataController(Mqtt& mqtt, const std::string& deviceName);
   ~DataController();
 
-  void pushTransmission(const std::chrono::milliseconds time, const Frequency& frequency, const Frequency& sampleRate, const TransmissionData* data, int size);
+  void pushTransmission(const std::chrono::milliseconds time, const Frequency& frequency, const Frequency& sampleRate, const TransmissionData* data, int size, const std::chrono::nanoseconds timeNs);
   void pushSpectrogram(const std::chrono::milliseconds time, const Frequency& frequency, const Frequency& sampleRate, const SpectrogramData* data, int size);
 
  private:

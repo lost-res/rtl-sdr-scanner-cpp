@@ -61,7 +61,9 @@ void Transmission::process(const float* power) {
   average(bufferPower.data(), avgPower.data(), bufferPower.size(), GROUPING_X);
 
   const auto now = getTime();
-  addSignals(avgPower.data(), power, now);
+  const auto nowNs = getTimeNs();
+
+  addSignals(avgPower.data(), power, now, nowNs);
   updateSignals(avgPower.data(), power, now);
   clearSignals(avgPower.data(), power, now);
   m_notification.notify(getSortedTransmissions(now));
@@ -85,7 +87,7 @@ void Transmission::clearSignals(const float*, const float*, const std::chrono::m
   }
 }
 
-void Transmission::addSignals(const float* avgPower, const float* rawPower, const std::chrono::milliseconds now) {
+void Transmission::addSignals(const float* avgPower, const float* rawPower, const std::chrono::milliseconds now, const std::chrono::nanoseconds nowNs) {
   std::vector<Index> indexes;
   for (int i = 0; i < m_itemSize; ++i) {
     if (m_device.m_startLevel <= avgPower[i] && m_isIndexInRange(i) && !isIndexIgnored(i)) {
@@ -100,11 +102,14 @@ void Transmission::addSignals(const float* avgPower, const float* rawPower, cons
       const auto bestTunedFrequency = getTunedFrequency(m_indexToFrequency(bestIndex), m_config.recordingTuningStep());
       Logger::info(
           LABEL,
-          "signal: {}, start: {}, avg power: {}, raw power: {}",
+          "signal: {}, start: {}, avg power: {}, raw power: {}, timeMs: {}, timeNs: {}",
           formatFrequency(m_indexToFrequency(bestIndex), BROWN),
           formatFrequency(bestTunedFrequency, CYAN),
           formatPower(avgPower[bestIndex], BROWN),
-          formatPower(rawPower[bestIndex], BROWN));
+          formatPower(rawPower[bestIndex], BROWN),
+          fmt::format("{}{:5d}{}", GREEN,  now.count(), ""),
+          // fmt::format("{}{:5d}{}", GREEN,  nowNs.count(), ""),
+          fmt::format("{}{:5d}{}", GREEN,  nowNs.count() % now.count(), ""));
       m_signals.insert({bestIndex, {m_config, m_device, m_indexToFrequency, m_indexToShift, now}});
     }
   }

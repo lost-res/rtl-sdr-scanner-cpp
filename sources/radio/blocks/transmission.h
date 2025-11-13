@@ -30,7 +30,7 @@ class Transmission : virtual public gr::sync_block {
  private:
   void process(const float* power);
   void clearSignals(const float* avgPower, const float* rawPower, const std::chrono::milliseconds now);
-  void addSignals(const float* avgPower, const float* rawPower, const std::chrono::milliseconds now);
+  void addSignals(const float* avgPower, const float* rawPower, const std::chrono::milliseconds now, const std::chrono::nanoseconds nowNs);
   void updateSignals(const float* avgPower, const float* rawPower, const std::chrono::milliseconds now);
   Index getBestIndex(Index index) const;
   bool isIndexIgnored(const Index& index) const;
